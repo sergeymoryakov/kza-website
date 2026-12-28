@@ -31,7 +31,7 @@ Open `index.html` in your browser to view the website.
 
 Copyright © 2024 Karagoz Aviation LLC. All rights reserved.
 
-The content of this project itself and the source code used to format and display that content is licensed under the [MIT license](https://choosealicense.com/licenses/mit/).
+The content and source code of this website are not open source and may not be reused without prior written permission. See [LICENSE.md](LICENSE.md).
 
 ### Disclaimer of Warranties
 
