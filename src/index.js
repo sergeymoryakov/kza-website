@@ -10,6 +10,7 @@ import "./components/Card.js";
 
 // import data for cards in services section
 import { cardsData } from "./components/cardsData.js";
+import { initAnimation, setAnimation } from "./animation.js";
 
 // initialize variables
 const BODY_FIXED_CLASSNAME = "body-fixed";
@@ -19,8 +20,6 @@ const MENU_GETINTOUCH_HIDE_CLASSNAME = "hide";
 const MENU_DROPDOWN_BUTTON_ACTIVE_CLASSNAME = "active";
 const MENU_DROPDOWN_ACTIVE_CLASSNAME = "active";
 const MODAL_WINDOW_ACTIVE_CLASSNAME = "modal-window-active";
-const VISUAL_FADE_IN = "fade-in";
-const VISUAL_FADE_OUT = "fade-out";
 
 // initialize DOM nodes
 const bodyNode = document.querySelector("body");
@@ -33,10 +32,6 @@ const menuGetintouchNode = document.getElementById("menuBtnGetintouch");
 const burgerButtonNode = document.querySelector(".menu-burger");
 const dropdownNode = document.querySelector(".menu-dropdown-wrapper");
 const dropdownTextNode = document.querySelector(".menu-dropdown__text");
-
-// animation nodes
-const imagesNode = document.querySelectorAll(".image-2d");
-const videosNode = document.querySelectorAll(".image-3d");
 
 // modal window nodes
 const modalWindowNode = document.getElementById("modalWindow");
@@ -61,29 +56,11 @@ function toggleDropdownMenu() {
 }
 
 // toggle animation
-function toggleAnimationEffect(nodes, removeClass, addClass) {
-    nodes.forEach((node) => {
-        node.classList.remove(removeClass);
-        node.classList.add(addClass);
-    });
-}
-
 function toggleAnimation() {
-    const isAnimationActive = menuToggleAnimationBtnNode.classList.contains(
+    const isOn = menuToggleAnimationBtnNode.classList.toggle(
         MENU_ANIMATION_ON_CLASSNAME
     );
-    menuToggleAnimationBtnNode.classList.toggle(MENU_ANIMATION_ON_CLASSNAME);
-    if (isAnimationActive) {
-        toggleAnimationEffect(videosNode, VISUAL_FADE_IN, VISUAL_FADE_OUT);
-        setTimeout(() => {
-            toggleAnimationEffect(imagesNode, VISUAL_FADE_OUT, VISUAL_FADE_IN);
-        }, 1000);
-    } else {
-        toggleAnimationEffect(imagesNode, VISUAL_FADE_IN, VISUAL_FADE_OUT);
-        setTimeout(() => {
-            toggleAnimationEffect(videosNode, VISUAL_FADE_OUT, VISUAL_FADE_IN);
-        }, 1000);
-    }
+    setAnimation(isOn);
 }
 
 // render cards in services section
@@ -102,6 +79,7 @@ cardsData.forEach((card) => {
 });
 
 // Event Listener for Toggle Animation
+initAnimation(menuToggleAnimationBtnNode);
 menuToggleAnimationBtnNode.addEventListener("click", toggleAnimation);
 
 // Event Listeners for Modal Window

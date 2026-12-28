@@ -97,3 +97,14 @@
     background-color: var(--clr-white);
     /* transform: translate(-14px, -50%); */
 }
+
+/* gentle pulse while a video is still loading */
+.toggle-animation-white.loading .toggle-switch {
+    animation: togglePulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes togglePulse {
+    to {
+        opacity: 0.35;
+    }
+}
