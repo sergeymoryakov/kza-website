@@ -55,6 +55,14 @@
     padding-bottom: 2rem;
 }
 
+.git-grid__contacts a {
+    color: inherit;
+}
+
+.git-grid__contacts a:hover {
+    color: var(--clr-royal-blue);
+}
+
 @media (min-width: 768px) {
     .git-grid {
         grid-template-columns: repeat(2, 1fr);
