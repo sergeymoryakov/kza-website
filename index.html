@@ -30,49 +30,57 @@
 
         <link rel="icon" type="image/svg+xml" href="icons/kza-fav.svg" />
         <title>Karagoz Aviation</title>
-      <script type="module" crossorigin src="/assets/index-DBPknmRT.js"></script>
-      <link rel="stylesheet" crossorigin href="/assets/index-DmPgAQK8.css">
+      <script type="module" crossorigin src="/assets/index-tuES3bsC.js"></script>
+      <link rel="stylesheet" crossorigin href="/assets/index-tKe_V-51.css">
     </head>
     <body>
-        <section id="menu">
+        <header id="menu">
             <div class="menu-top">
-                <img src="logos/kza_logo-txt_light_l.png" alt="KZA PNG Logo" />
-                <div class="menu-top__links">
+                <img src="logos/kza_logo-txt_light_l.png" alt="Karagoz Aviation" />
+                <nav class="menu-top__links" aria-label="Main">
                     <a class="p-body-caps" href="#header">home</a>
                     <a class="p-body-caps" href="#services">services</a>
                     <a class="p-body-caps" href="#about">about us</a>
-                </div>
+                </nav>
                 <div class="menu-btn-burger-wrapper">
                     <div id="menuBtnGetintouch">
                         <toggle-animation-white></toggle-animation-white>
                     </div>
-                    <button class="menu-burger">
+                    <button
+                        class="menu-burger"
+                        type="button"
+                        aria-label="Menu"
+                        aria-expanded="false"
+                        aria-controls="menuDropdown"
+                    >
                         <div></div>
                     </button>
                 </div>
             </div>
-            <div class="menu-dropdown-wrapper">
+            <div class="menu-dropdown-wrapper" id="menuDropdown">
                 <div class="menu-dropdown">
                     <div class="menu-dropdown__image">
                         <img
                             src="images/engine_vert_l.webp"
-                            alt="Static Desktop Engine PNG"
+                            alt=""
                             width="544"
                             height="631"
                             loading="lazy"
                         />
                     </div>
                     <div class="menu-dropdown__text">
-                        <div class="menu-dropdown__links">
+                        <nav class="menu-dropdown__links" aria-label="Menu">
                             <a class="h2" href="#header">Home</a>
                             <a class="h2" href="#services">Services</a>
                             <a class="h2" href="#about">About Us</a>
                             <a class="h2" href="#getintouch">Contacts</a>
-                        </div>
+                        </nav>
                     </div>
                 </div>
             </div>
-        </section>
+        </header>
+
+        <main id="main">
 
         <section id="header">
             <div class="header-title">
@@ -87,33 +95,31 @@
                     <img
                         class="header-circle"
                         src="data:image/svg+xml,%3csvg%20width='638'%20height='639'%20viewBox='0%200%20638%20639'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3ccircle%20cx='319'%20cy='319'%20r='315.5'%20stroke='%237E7E7E'/%3e%3ccircle%20cx='318'%20cy='4'%20r='4'%20fill='%237E7E7E'/%3e%3ccircle%20cx='76'%20cy='119'%20r='4'%20fill='%237E7E7E'/%3e%3ccircle%20cx='567'%20cy='123'%20r='4'%20fill='%237E7E7E'/%3e%3ccircle%20cx='570'%20cy='511'%20r='4'%20fill='%237E7E7E'/%3e%3ccircle%20cx='76'%20cy='519'%20r='4'%20fill='%237E7E7E'/%3e%3ccircle%20cx='4'%20cy='315'%20r='4'%20fill='%237E7E7E'/%3e%3ccircle%20cx='634'%20cy='315'%20r='4'%20fill='%237E7E7E'/%3e%3ccircle%20cx='318'%20cy='635'%20r='4'%20fill='%237E7E7E'/%3e%3c/svg%3e"
-                        alt="circle"
+                        alt=""
                     />
                     <div class="aircraft-3d">
                         <img
                             class="image-2d fade-in"
                             src="/assets/aircraft_l-IOBIxM8F.webp"
-                            alt="3D Aircraft"
+                            alt="Blue and orange passenger aircraft in flight"
                             width="1320"
                             height="500"
                         />
                         <video
                             class="image-3d fade-out"
+                            aria-hidden="true"
                             preload="none"
                             loop
                             muted
                             playsinline
-                            playbackrate="0.25"
                         >
                             <source
                                 src="/assets/aircraft-hevc-safari-pBsqvZ5B.mp4"
                                 type='video/mp4; codecs="hvc1"'
-                                alt="3D Aircraft"
                             />
                             <source
                                 src="/assets/aircraft-vp9-chrome-CvEBV6S2.webm"
                                 type="video/webm"
-                                alt="3D Aircraft"
                             />
                         </video>
                     </div>
@@ -177,13 +183,14 @@
                         <img
                             class="image-2d fade-in"
                             src="/assets/kza_logo-BO8Xx6pc.webp"
-                            alt="Karagoz Aviation Logo"
+                            alt="Karagoz Aviation logo in 3D"
                             width="426"
                             height="379"
                             loading="lazy"
                         />
                         <video
                             class="image-3d fade-out"
+                            aria-hidden="true"
                             preload="none"
                             loop
                             muted
@@ -192,7 +199,6 @@
                             <source
                                 src="/assets/logo-transparent-hevc-safari-B8LZ_-RR.mp4"
                                 type='video/mp4; codecs="hvc1"'
-                                alt="3D Logo"
                             />
                             <source
                                 src="/assets/logo-transparent-vp9-chrome-EWMcyM39.webm"
@@ -220,7 +226,7 @@
             <img
                 class="engage-circle"
                 src="data:image/svg+xml,%3csvg%20width='638'%20height='639'%20viewBox='0%200%20638%20639'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3ccircle%20cx='319'%20cy='319'%20r='315.5'%20stroke='%237E7E7E'/%3e%3ccircle%20cx='318'%20cy='4'%20r='4'%20fill='%237E7E7E'/%3e%3ccircle%20cx='76'%20cy='119'%20r='4'%20fill='%237E7E7E'/%3e%3ccircle%20cx='567'%20cy='123'%20r='4'%20fill='%237E7E7E'/%3e%3ccircle%20cx='570'%20cy='511'%20r='4'%20fill='%237E7E7E'/%3e%3ccircle%20cx='76'%20cy='519'%20r='4'%20fill='%237E7E7E'/%3e%3ccircle%20cx='4'%20cy='315'%20r='4'%20fill='%237E7E7E'/%3e%3ccircle%20cx='634'%20cy='315'%20r='4'%20fill='%237E7E7E'/%3e%3ccircle%20cx='318'%20cy='635'%20r='4'%20fill='%237E7E7E'/%3e%3c/svg%3e"
-                alt="circle"
+                alt=""
             />
             <div class="engage-grid">
                 <h3 class="engage-grid__item-1 h2">
@@ -244,7 +250,7 @@
                     <div class="about-pro-1__img-wrapper">
                         <img
                             src="/assets/img-alexander-MvxnFXzq.webp"
-                            alt="Alexander Image"
+                            alt="Alexander Jabenko"
                             width="416"
                             height="552"
                             loading="lazy"
@@ -389,13 +395,14 @@
                         <img
                             class="image-2d fade-in"
                             src="/assets/engine_l-DIOEnPIt.webp"
-                            alt="3D Commercial Engine"
+                            alt="Commercial jet engine"
                             width="800"
                             height="640"
                             loading="lazy"
                         />
                         <video
                             class="image-3d fade-out"
+                            aria-hidden="true"
                             preload="none"
                             loop
                             muted
@@ -404,7 +411,6 @@
                             <source
                                 src="/assets/engine-hevc-safari-nK3ZYJo5.mp4"
                                 type='video/mp4; codecs="hvc1"'
-                                alt="3D Engine"
                             />
                             <source
                                 src="/assets/engine-vp9-chrome-D1Na7Y7b.webm"
@@ -432,8 +438,9 @@
                 </div>
             </div>
         </section>
+        </main>
 
-        <section id="footer">
+        <footer id="footer">
             <div class="footer-wrapper">
                 <div class="footer-home-wrapper">
                     <link-home-white class="footer-link-home"></link-home-white>
@@ -442,21 +449,23 @@
                     <img
                         class="footer-logo"
                         src="logos/kza_logo-txt_light_l.svg"
-                        alt="KZA SVG Logo"
+                        alt="Karagoz Aviation"
                     />
                 </div>
 
                 <div class="footer-links-wrapper">
-                    <div class="footer-links">
+                    <nav class="footer-links" aria-label="Footer">
                         <a class="p-body-caps" href="#header">home</a>
                         <a class="p-body-caps" href="#services">services</a>
                         <a class="p-body-caps" href="#about">about us</a>
-                    </div>
+                    </nav>
                 </div>
 
                 <div class="footer-legal-wrapper">
                     <button
                         id="modalOpenBtn"
+                        type="button"
+                        aria-haspopup="dialog"
                         class="footer-legal-btn p-body-small"
                     >
                         Privacy Policy,
@@ -474,7 +483,7 @@
                 </div>
                 <div class="footer-copyright-wrapper">
                     <p class="p-body-small footer-copyright">
-                        (c) 2024, Karagoz Aviation LLC <br />
+                        &copy; 2024-2026, Karagoz Aviation LLC <br />
                         www.karagozaviation.com <br />
                         Design:
                         <a
@@ -491,21 +500,29 @@
                     </p>
                 </div>
             </div>
-        </section>
+        </footer>
 
         <section id="modal">
-            <div id="modalWindow" class="modal-window">
+            <div
+                id="modalWindow"
+                class="modal-window"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Privacy Policy, Terms and Conditions"
+            >
                 <div id="modalWindowContent" class="modal-window__content">
                     <div class="button-line">
                         <button
                             id="modalCloseBtn"
+                            type="button"
+                            aria-label="Close"
                             class="modal-window__close-btn"
                         ></button>
                     </div>
                     <div class="privacy-content">
                         <h3>Copyright Notice</h3>
                         <p>
-                            &copy; 2024 Karagoz Aviation LLC. All Rights
+                            &copy; 2024-2026 Karagoz Aviation LLC. All Rights
                             Reserved.
                         </p>
 
@@ -764,7 +781,7 @@
 
                             <li>
                                 <strong
-                                    >13. Last update: January 5th, 2024.
+                                    >13. Last update: December 29th, 2026.
                                 </strong>
                             </li>
                         </ol>
@@ -859,7 +876,7 @@
 
                             <li>
                                 <strong
-                                    >7. Last update: January 5th, 2024.
+                                    >7. Last update: December 29th, 2026.
                                 </strong>
                             </li>
                         </ol>
