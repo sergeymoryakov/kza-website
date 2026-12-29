@@ -29,7 +29,7 @@ Open `index.html` in your browser to view the website.
 
 ### Copyright Notice
 
-Copyright © 2024 Karagoz Aviation LLC. All rights reserved.
+Copyright © 2024-2026 Karagoz Aviation LLC. All rights reserved.
 
 The content and source code of this website are not open source and may not be reused without prior written permission. See [LICENSE.md](LICENSE.md).
 
