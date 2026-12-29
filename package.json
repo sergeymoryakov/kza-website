@@ -9,7 +9,7 @@
         "build": "vite build",
         "build-prod": "vite build --mode production",
         "build-gh-pages": "vite build --mode gh-pages",
-        "preview": "vite preview",
+        "preview": "vite preview --outDir dist",
         "start": "npm run dev",
         "predeploy": "npm run build-gh-pages",
         "deploy-gh": "gh-pages -d dist",
