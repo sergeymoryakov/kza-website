@@ -181,3 +181,11 @@
         row-gap: auto;
     }
 }
+
+/* wide screens: keep the text lines short enough to read comfortably */
+@media (min-width: 1700px) {
+    .about-pro-1__wrapper {
+        grid-template-columns: 1fr auto auto minmax(0, 45rem);
+        column-gap: 2rem;
+    }
+}

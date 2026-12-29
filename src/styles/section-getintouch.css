@@ -84,3 +84,11 @@
         top: 3rem;
     }
 }
+
+/* wide screens: let the engine use more of the free space */
+@media (min-width: 1700px) {
+    .git-grid__visual,
+    .git-grid__visual .engine-3d {
+        max-width: 45rem;
+    }
+}
