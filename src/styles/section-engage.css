@@ -12,7 +12,7 @@
     right: 0;
     bottom: 0;
     left: 0;
-    background: url("../../public/images/aircraft2_s.png") no-repeat right
+    background: url("../../public/images/aircraft2_s.webp") no-repeat right
         bottom;
     background-size: contain;
     z-index: 200;
@@ -45,7 +45,7 @@
 
 @media (min-width: 600px) {
     #engage::before {
-        background: url("../../public/images/aircraft2_l.png") no-repeat right
+        background: url("../../public/images/aircraft2_l.webp") no-repeat right
             bottom;
         background-size: 110vw;
         background-size: cover;
