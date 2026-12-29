@@ -23,6 +23,9 @@ const MODAL_WINDOW_ACTIVE_CLASSNAME = "modal-window-active";
 
 // initialize DOM nodes
 const bodyNode = document.querySelector("body");
+const headerNode = document.getElementById("menu");
+const mainNode = document.getElementById("main");
+const footerNode = document.getElementById("footer");
 const cardsGrid = document.getElementById("cardsGrid");
 const menuLinksNode = document.querySelector(".menu-top__links");
 const menuToggleAnimationBtnNode = document.querySelector(
@@ -39,20 +42,61 @@ const modalOpenBtnNode = document.getElementById("modalOpenBtn");
 const modalWindowContentNode = document.getElementById("modalWindowContent");
 const modalCloseBtnNode = document.getElementById("modalCloseBtn");
 
+// While the menu or the pop-up is open, the parts behind it can't be
+// reached with the keyboard or a screen reader ("inert").
+function setInert(nodes, isInert) {
+    nodes.forEach((node) => {
+        node.inert = isInert;
+    });
+}
+
 // modal window
+function isPopupOpen() {
+    return modalWindowNode.classList.contains(MODAL_WINDOW_ACTIVE_CLASSNAME);
+}
+
 function togglePopup() {
-    modalWindowNode.classList.toggle(MODAL_WINDOW_ACTIVE_CLASSNAME);
-    bodyNode.classList.toggle(BODY_FIXED_CLASSNAME);
+    const isOpen = modalWindowNode.classList.toggle(
+        MODAL_WINDOW_ACTIVE_CLASSNAME
+    );
+    bodyNode.classList.toggle(BODY_FIXED_CLASSNAME, isOpen);
+    setInert([headerNode, mainNode, footerNode], isOpen);
+    if (isOpen) {
+        // wait until the pop-up is visible, otherwise it can't get focus
+        setTimeout(() => modalCloseBtnNode.focus(), 50);
+    } else {
+        modalOpenBtnNode.focus({ preventScroll: true });
+    }
 }
 
 // dropdown menu section
+function isMenuOpen() {
+    return dropdownNode.classList.contains(MENU_DROPDOWN_ACTIVE_CLASSNAME);
+}
+
 function toggleDropdownMenu() {
-    // Toggle the 'active' class on both the 'menu-burger'
-    bodyNode.classList.toggle(BODY_FIXED_CLASSNAME);
-    menuLinksNode.classList.toggle(MENU_LINKS_HIDE_CLASSNAME);
-    menuGetintouchNode.classList.toggle(MENU_GETINTOUCH_HIDE_CLASSNAME);
-    burgerButtonNode.classList.toggle(MENU_DROPDOWN_BUTTON_ACTIVE_CLASSNAME);
-    dropdownNode.classList.toggle(MENU_DROPDOWN_ACTIVE_CLASSNAME);
+    const isOpen = dropdownNode.classList.toggle(
+        MENU_DROPDOWN_ACTIVE_CLASSNAME
+    );
+    bodyNode.classList.toggle(BODY_FIXED_CLASSNAME, isOpen);
+    menuLinksNode.classList.toggle(MENU_LINKS_HIDE_CLASSNAME, isOpen);
+    menuGetintouchNode.classList.toggle(MENU_GETINTOUCH_HIDE_CLASSNAME, isOpen);
+    burgerButtonNode.classList.toggle(
+        MENU_DROPDOWN_BUTTON_ACTIVE_CLASSNAME,
+        isOpen
+    );
+    burgerButtonNode.setAttribute("aria-expanded", isOpen);
+    setInert([mainNode, footerNode], isOpen);
+}
+
+function closeWithEscape(event) {
+    if (event.key !== "Escape") return;
+    if (isPopupOpen()) {
+        togglePopup();
+    } else if (isMenuOpen()) {
+        toggleDropdownMenu();
+        burgerButtonNode.focus();
+    }
 }
 
 // toggle animation
@@ -60,6 +104,7 @@ function toggleAnimation() {
     const isOn = menuToggleAnimationBtnNode.classList.toggle(
         MENU_ANIMATION_ON_CLASSNAME
     );
+    menuToggleAnimationBtnNode.setAttribute("aria-pressed", isOn);
     setAnimation(isOn);
 }
 
@@ -81,6 +126,9 @@ cardsData.forEach((card) => {
 // Event Listener for Toggle Animation
 initAnimation(menuToggleAnimationBtnNode);
 menuToggleAnimationBtnNode.addEventListener("click", toggleAnimation);
+
+// Escape closes the pop-up or the menu
+document.addEventListener("keydown", closeWithEscape);
 
 // Event Listeners for Modal Window
 modalOpenBtnNode.addEventListener("click", togglePopup);

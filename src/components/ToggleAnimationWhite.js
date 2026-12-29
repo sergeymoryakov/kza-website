@@ -6,7 +6,7 @@ import "/src/components/ToggleAnimationWhite.css";
 class ToggleAnimationWhite extends HTMLElement {
     connectedCallback() {
         this.innerHTML = `
-            <button class="toggle-animation-white">
+            <button class="toggle-animation-white" type="button" aria-pressed="false">
                 <span class="button-text">Animation</span>
                 <span class="toggle-switch"></span>
             </button>

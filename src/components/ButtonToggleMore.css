@@ -8,7 +8,6 @@
     /* font-size: 1rem; */
     cursor: pointer;
     position: relative;
-    outline: none;
     /* overflow: hidden; To ensure the border doesn't extend outside the button's rounded corners */
     display: flex;
     /* flex-direction: row;

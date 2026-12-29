@@ -100,6 +100,7 @@
 .card-back {
     color: var(--clr-white);
     background-color: var(--clr-black-gradient);
+    visibility: hidden; /* keeps the closed side away from keyboard and screen readers */
 
     transform: rotateY(180deg);
 

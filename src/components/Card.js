@@ -3,6 +3,8 @@
 
 import "/src/components/Card.css";
 
+const FLIP_FOCUS_DELAY = 300; // ms, when the new side has become visible
+
 class Card extends HTMLElement {
     static get observedAttributes() {
         return ["title", "icon", "image", "text"];
@@ -28,15 +30,12 @@ class Card extends HTMLElement {
     connectedCallback() {
         this.classList.add("card-container");
         this.innerHTML = `
-                    <div
-                        class="card"
-                        onclick="this.classList.toggle('flipped')"
-                    >
+                    <div class="card">
                         <div class="card-front"
                             style="background-image: url('${this._image}');"
                         >
                             <div class="card-front__top-grid">
-                                <h4 class="h4">${this._title}</h4>
+                                <h3 class="h4">${this._title}</h3>
                                 <img
                                     class="card-icon"
                                     src="${this._icon}"
@@ -47,9 +46,9 @@ class Card extends HTMLElement {
                         </div>
                         <div class="card-back">
                             <div class="card-back__top-grid">
-                                <h4 class="h4 ft-light">
+                                <h3 class="h4 ft-light">
                                     ${this._title}
-                                </h4>
+                                </h3>
                                 <img
                                     class="card-icon"
                                     src="${this._icon}"
@@ -73,6 +72,27 @@ class Card extends HTMLElement {
                         </div>
                     </div>
         `;
+
+        const card = this.querySelector(".card");
+        const moreButton = this.querySelector(".btn-toggle-more");
+        const lessButton = this.querySelector(".btn-toggle-less");
+
+        moreButton.setAttribute("aria-label", `More: ${this._title}`);
+        moreButton.setAttribute("aria-expanded", "false");
+        lessButton.setAttribute("aria-label", `Less: ${this._title}`);
+        lessButton.setAttribute("aria-expanded", "true");
+
+        // A click anywhere on the card flips it. The keyboard uses the
+        // buttons, so focus moves to the button on the side now showing.
+        card.addEventListener("click", () => {
+            const hadFocus = card.contains(document.activeElement);
+            const isOpen = card.classList.toggle("flipped");
+            if (!hadFocus) return;
+            setTimeout(() => {
+                const button = isOpen ? lessButton : moreButton;
+                button.focus({ preventScroll: true });
+            }, FLIP_FOCUS_DELAY);
+        });
     }
 }
 
