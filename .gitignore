@@ -27,3 +27,13 @@ prod
 # Backup files
 package_0_0_2.json
 package-lock_0_0_2.json
+
+# Secrets: never commit
+.env*
+*.pem
+*.key
+*.p12
+id_rsa*
+credentials*
+secrets*
+*token*
