@@ -64,7 +64,7 @@
     display: block;
     width: 9px;
     height: 16px;
-    background: url("../../public/icons/arrow-orange-right.svg") no-repeat
+    background: url("../../public/icons/Arrow-orange-right.svg") no-repeat
         center;
     position: absolute;
     margin-left: clamp(-2.5rem, 6vw, -6.5rem);
