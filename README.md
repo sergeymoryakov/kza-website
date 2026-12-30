@@ -19,28 +19,6 @@ One-page website of [Karagoz Aviation LLC](https://karagozaviation.com), a compa
 -   GitHub Pages for hosting
 -   Font: [General Sans](https://www.fontshare.com/fonts/general-sans), loaded from Fontshare
 
-## Run it locally
-
-You need [Node.js](https://nodejs.org) 20.19+ or 22.12+.
-
-```
-git clone https://github.com/sergeymoryakov/kza-website.git
-cd kza-website
-npm install
-npm run dev
-```
-
-Then open the address shown in the Terminal (usually http://localhost:5173). Opening `index.html` directly in the browser doesn't work, because the page needs Vite.
-
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Starts the local development version |
-| `npm run build-gh-pages` | Builds the site into `dist/` |
-| `npm run preview` | Shows the build from `dist/` |
-| `npm run deploy-gh` | Publishes `dist/` to the live site. Build first |
-
-With `npm run dev` running, the UI kit (logos, buttons, tags, cards) is at http://localhost:5173/src/development/ui-kit.html
-
 ## Structure
 
 ```
