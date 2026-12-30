@@ -8,7 +8,6 @@
 @import "section-footer.css";
 @import "section-modal.css";
 
-@import "font-family-gsv.css";
 @import "font-styles.css";
 @import "tags.css";
 @import "arrows.css";
@@ -60,7 +59,7 @@
     --mg-32: 32px;
     --mg-40: 40px;
 
-    font-family: "GeneralSans-Variable", system-ui, -apple-system, sans-serif;
+    font-family: "General Sans", system-ui, -apple-system, sans-serif;
 
     background: var(--clr-gray);
     color: var(--clr-black);

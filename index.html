@@ -30,6 +30,22 @@
 
         <link rel="icon" type="image/svg+xml" href="icons/kza-fav.svg" />
         <title>Karagoz Aviation</title>
+        <!-- Font General Sans from its official source, fontshare.com.
+             media="print" + onload: the page doesn't wait for the font. -->
+        <link rel="preconnect" href="https://api.fontshare.com" />
+        <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+        <link
+            rel="stylesheet"
+            href="https://api.fontshare.com/v2/css?f[]=general-sans@1&amp;display=swap"
+            media="print"
+            onload="this.media = 'all'"
+        />
+        <noscript>
+            <link
+                rel="stylesheet"
+                href="https://api.fontshare.com/v2/css?f[]=general-sans@1&amp;display=swap"
+            />
+        </noscript>
         <link rel="stylesheet" href="./src/styles/index.css" />
     </head>
     <body>
